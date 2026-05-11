@@ -37,7 +37,7 @@ release:
     owner: biva8710
     name: my-go-bin
 
-homebrew:
+brews:
   - name: sshm
     ids: [sshm]
     repository:
