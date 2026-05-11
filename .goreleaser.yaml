@@ -1,0 +1,51 @@
+version: 2
+
+project_name: my-go-bin
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: sshm
+    binary: sshm
+    main: ./cmd/sshm
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - darwin
+      - linux
+    goarch:
+      - amd64
+      - arm64
+    ldflags:
+      - -s -w
+
+archives:
+  - id: sshm
+    builds: [sshm]
+    name_template: "sshm_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    format: tar.gz
+    files:
+      - none*
+
+checksum:
+  name_template: "checksums.txt"
+
+release:
+  github:
+    owner: biva8710
+    name: my-go-bin
+
+brews:
+  - name: sshm
+    ids: [sshm]
+    repository:
+      owner: biva8710
+      name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
+    homepage: https://github.com/biva8710/my-go-bin
+    description: SSH key and config manager
+    license: MIT
+    install: |
+      bin.install "sshm"
