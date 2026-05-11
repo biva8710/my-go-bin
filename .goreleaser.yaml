@@ -9,7 +9,7 @@ before:
 builds:
   - id: sshm
     binary: sshm
-    main: ./cmd/sshm
+    dir: ./cmd/sshm
     env:
       - CGO_ENABLED=0
     goos:
@@ -23,9 +23,9 @@ builds:
 
 archives:
   - id: sshm
-    builds: [sshm]
+    ids: [sshm]
     name_template: "sshm_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
-    format: tar.gz
+    formats: [tar.gz]
     files:
       - none*
 
@@ -37,7 +37,7 @@ release:
     owner: biva8710
     name: my-go-bin
 
-brews:
+homebrew:
   - name: sshm
     ids: [sshm]
     repository:
