@@ -88,12 +88,15 @@ func runConfigAdd(_ *cobra.Command, _ []string) error {
 		IdentityFile string
 	}{}
 
+	if err := survey.AskOne(&survey.Input{Message: "Host alias:"}, &answers.Alias, survey.WithValidator(survey.Required)); err != nil {
+		return err
+	}
+
 	qs := []*survey.Question{
-		{Name: "alias", Prompt: &survey.Input{Message: "Host alias:"}, Validate: survey.Required},
 		{Name: "hostName", Prompt: &survey.Input{Message: "HostName:"}, Validate: survey.Required},
 		{Name: "user", Prompt: &survey.Input{Message: "User:", Default: os.Getenv("USER")}},
 		{Name: "port", Prompt: &survey.Input{Message: "Port (空でスキップ):"}},
-		{Name: "identityFile", Prompt: &survey.Input{Message: "IdentityFile (例: ~/.ssh/keys/work):"}},
+		{Name: "identityFile", Prompt: &survey.Input{Message: "IdentityFile:", Default: "~/.ssh/keys/" + answers.Alias}},
 	}
 
 	if err := survey.Ask(qs, &answers); err != nil {
